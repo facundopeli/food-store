@@ -1,0 +1,20 @@
+# Cada proyecto tiene además su propio .gitignore
+# (frontend/.gitignore y backend/.gitignore).
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.idea/
+.vscode/
+*.iml
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
