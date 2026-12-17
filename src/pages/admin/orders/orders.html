@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Admin Food Store</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <link rel="stylesheet" href="/src/css/admin.css">
+</head>
+<body class="admin-layout">
+    <aside class="admin-sidebar">
+        <h2>Food Store</h2>
+        <p class="admin-sub">Panel de administración</p>
+        <nav>
+            <ul>
+                <li><a href="/src/pages/admin/adminHome/adminHome.html">Dashboard</a></li>
+                <li><a href="/src/pages/admin/categories/categories.html">Categorías</a></li>
+                <li><a href="/src/pages/admin/products/products.html">Productos</a></li>
+                <li><a href="/src/pages/admin/orders/orders.html" class="activo">Pedidos</a></li>
+                <li><a href="/src/pages/store/home/home.html">Ver tienda</a></li>
+                <li><button type="button" id="btn-logout" class="btn-link">Cerrar sesión</button></li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="admin-main">
+        <h1>Pedidos</h1>
+        <div class="barra-catalogo">
+            <label for="filtro-estado">Estado:</label>
+            <select id="filtro-estado">
+                <option value="">Todos</option>
+                <option value="PENDIENTE">Pendiente</option>
+                <option value="CONFIRMADO">Confirmado</option>
+                <option value="TERMINADO">Terminado</option>
+                <option value="CANCELADO">Cancelado</option>
+            </select>
+        </div>
+        <section id="contenedor-pedidos" class="lista-pedidos"></section>
+
+        <dialog id="modal-pedido" class="modal">
+            <div id="modal-pedido-contenido"></div>
+            <label for="nuevo-estado">Cambiar estado</label>
+            <select id="nuevo-estado">
+                <option value="PENDIENTE">Pendiente</option>
+                <option value="CONFIRMADO">Confirmado</option>
+                <option value="TERMINADO">Terminado</option>
+                <option value="CANCELADO">Cancelado</option>
+            </select>
+            <div class="modal-acciones">
+                <button type="button" id="btn-cerrar-modal" class="btn-secundario">Cerrar</button>
+                <button type="button" id="btn-guardar-estado" class="btn-primario">Guardar estado</button>
+            </div>
+        </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="./orders.ts"></script>
+</body>
+</html>

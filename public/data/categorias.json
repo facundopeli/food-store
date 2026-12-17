@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "nombre": "Hamburguesas",
+    "descripcion": "Hamburguesas caseras de carne vacuna",
+    "imagen": "/img/burga.jpg",
+    "eliminado": false
+  },
+  {
+    "id": 2,
+    "nombre": "Pizzas",
+    "descripcion": "Pizzas a la piedra con masa madre",
+    "imagen": "/img/pizza.jpg",
+    "eliminado": false
+  },
+  {
+    "id": 3,
+    "nombre": "Bebidas",
+    "descripcion": "Gaseosas y aguas frías",
+    "imagen": "/img/coca.jpg",
+    "eliminado": false
+  },
+  {
+    "id": 4,
+    "nombre": "Acompañamientos",
+    "descripcion": "Papas y guarniciones",
+    "imagen": "/img/papas.jpg",
+    "eliminado": false
+  },
+  {
+    "id": 5,
+    "nombre": "Postres",
+    "descripcion": "Categoría dada de baja (prueba de soft delete)",
+    "imagen": "/img/hero.png",
+    "eliminado": true
+  }
+]

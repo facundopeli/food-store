@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Food Store</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Food Store</h1>
+        <nav>
+            <ul>
+                <li><a href="/src/pages/store/home/home.html">Inicio</a></li>
+                <li><a href="/src/pages/client/orders/orders.html">Mis pedidos</a></li>
+                <li><a href="/src/pages/store/cart/cart.html">Carrito <span id="cart-badge" class="cart-badge">0</span></a></li>
+                <li><button type="button" id="btn-logout" class="btn-link">Cerrar sesión</button></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="carrito">
+        <h2>Tu carrito</h2>
+        <section id="carrito-vacio" class="estado-vacio" hidden>
+            <p>Tu carrito está vacío.</p>
+            <a href="../home/home.html" class="btn-primario">Ir a la tienda</a>
+        </section>
+        <div id="carrito-contenido" class="carrito-layout">
+            <section id="contenedor-carrito" class="lista-carrito"></section>
+            <aside class="resumen">
+                <h3>Resumen del pedido</h3>
+                <p>Subtotal: $<span id="resumen-subtotal">0</span></p>
+                <p>Envío: $<span id="resumen-envio">0</span></p>
+                <p class="resumen-total">Total: $<span id="resumen-total">0</span></p>
+                <button type="button" id="btn-checkout" class="btn-primario">Proceder al pago</button>
+                <button type="button" id="btn-vaciar" class="btn-secundario">Vaciar carrito</button>
+            </aside>
+        </div>
+    </main>
+
+    <dialog id="modal-checkout" class="modal">
+        <form id="form-checkout" method="dialog" novalidate>
+            <h3>Confirmar pedido</h3>
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="2215551234" required>
+            <label for="forma-pago">Forma de pago</label>
+            <select id="forma-pago" name="formaPago" required>
+                <option value="">Seleccioná...</option>
+                <option value="TARJETA">Tarjeta</option>
+                <option value="TRANSFERENCIA">Transferencia</option>
+                <option value="EFECTIVO">Efectivo</option>
+            </select>
+            <p class="resumen-total">Total: $<span id="checkout-total">0</span></p>
+            <p id="mensaje-checkout" class="mensaje-error" hidden></p>
+            <div class="modal-acciones">
+                <button type="button" id="btn-cancelar-checkout" class="btn-secundario">Cancelar</button>
+                <button type="submit" class="btn-primario">Confirmar pedido</button>
+            </div>
+        </form>
+    </dialog>
+    <footer>
+        <p>&copy; 2026 Food Store</p>
+        <p>Contacto: <a href="mailto:info@foodstore.com">info@foodstore.com</a></p>
+        <p>Tel: +54 11 5555-5555</p>
+        <p>Dirección: Avenida San Juan 321</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="./cart.ts"></script>
+</body>
+</html>

@@ -1,69 +1,122 @@
-# Food Store
+# Food Store — Frontend
 
-🔗 **Demo online:** https://food-store-facundo.vercel.app
-Para probarlo, registrate como cliente y después iniciá sesión.
+[← Volver al README principal](../README.md) · **[Demo online](https://food-store-facundo.vercel.app)**
 
-LINK VIDEO: https://drive.google.com/file/d/1hD0hS3ITaaM6wcvPfiXqW44_Ux-RLtg1/view?usp=sharing
+Trabajo Final Integrador de **Programación III** (Tecnicatura Universitaria en Programación a Distancia, UTN).
 
-Aplicación frontend desarrollada con HTML5, CSS3, JavaScript y TypeScript para la materia Programación III (Tecnicatura Universitaria en Programación, UTN). El proyecto evoluciona el catálogo estático original hacia una aplicación dinámica e interactiva, incorporando autenticación con roles (Trabajo Práctico Integrador) y, en esta entrega (Evaluación 1), un catálogo con búsqueda y filtrado por categoría, más un carrito de compras persistido en `localStorage`.
+Interfaz web del sistema de pedidos de comida **Food Store**, desarrollada con TypeScript y Vite, sin frameworks. En esta iteración los datos se obtienen con `fetch()` desde archivos JSON locales (`public/data/`). La lectura de datos está aislada en un solo módulo, para conectarla a la API REST del backend en una iteración posterior.
 
-## Funcionalidades
-
-- **Catálogo de productos**: renderizado dinámico desde `src/data/data.ts`.
-- **Búsqueda por nombre**: filtra el catálogo a medida que se escribe.
-- **Filtro por categoría**: desde el menú lateral, con opción "Todas" para volver a ver el catálogo completo.
-- **Carrito de compras**: agregar productos desde el catálogo, visualizar los ítems (nombre, precio, cantidad) y el total de la compra. Los datos se persisten en `localStorage` bajo la clave `"cart"`.
-- **Registro y login de usuarios**: persistidos en `localStorage` (`"users"` y `"userData"`), con protección de rutas según el rol (`admin` / `client`).
+**Video de presentación:** [ver en Google Drive](https://drive.google.com/file/d/1f-SdKuGXWQRv3y9VM1GbXPVHhMXF_XkJ/view?usp=sharing)
 
 ## Tecnologías
 
-- HTML5, CSS3, TypeScript
-- [Vite](https://vitejs.dev/) como bundler y servidor de desarrollo
-- Sin frameworks (React, Angular, etc.)
-- Gestor de paquetes: [pnpm](https://pnpm.io/)
+- TypeScript
+- Vite (servidor de desarrollo y build)
+- HTML5 y CSS3
 
-## Cómo ejecutarlo
+## Instalación y ejecución
 
-1. Clonar o descomprimir el proyecto.
-2. Instalar dependencias:
+Requiere Node.js 20.19 o superior de la rama 20, o 22.12 en adelante (lo pide Vite 8).
 
-   ```bash
-   pnpm install
-   ```
+```bash
+npm install
+npm run dev
+```
 
-   Si no tenés `pnpm` instalado, habilitalo con:
+Abrir la dirección que muestra la consola (por defecto `http://localhost:5173`). La raíz redirige al login.
 
-   ```bash
-   corepack enable pnpm
-   ```
+Para generar la versión de producción:
 
-3. Levantar el servidor de desarrollo:
+```bash
+npm run build
+npm run preview   # sirve localmente el resultado del build
+```
 
-   ```bash
-   pnpm dev
-   ```
+## Credenciales de prueba
 
-4. Abrir en el navegador `http://localhost:5173/`. Desde ahí podés navegar a:
-   - `src/pages/auth/registro/registro.html` — registro de usuario
-   - `src/pages/auth/login/login.html` — inicio de sesión
-   - `src/pages/client/home/home.html` — catálogo (búsqueda y filtro por categoría)
-   - `src/pages/client/cart/cart.html` — carrito de compras
+| Rol | Mail | Contraseña |
+|---|---|---|
+| ADMIN | admin@foodstore.com | admin123 |
+| USUARIO | cliente@foodstore.com | cliente123 |
+| USUARIO | martin@foodstore.com | martin123 |
 
-## Estructura del proyecto
+## Funcionalidades
+
+### Cliente (rol USUARIO)
+- **Login y registro** contra `usuarios.json`, con validación de campos, formato de email y contraseña de al menos 6 caracteres. El registro hace auto-login.
+- **Catálogo:** solo productos disponibles y no eliminados; filtro por categoría, búsqueda en tiempo real por nombre y ordenamiento por nombre o precio. Los tres filtros se combinan.
+- **Detalle de producto:** selector de cantidad limitado al stock; no permite agregar al carrito si el producto no está disponible o no tiene stock.
+- **Carrito:** persistido en `localStorage`; modificar cantidades (respetando el stock), eliminar ítems y vaciar. Resumen con subtotal, envío y total. Badge con la cantidad de ítems en el header.
+- **Checkout:** teléfono (10 dígitos) y forma de pago (TARJETA, TRANSFERENCIA o EFECTIVO). Genera el pedido en estado PENDIENTE y redirige a Mis Pedidos.
+- **Mis Pedidos:** pedidos del usuario en sesión, del más reciente al más antiguo, con badge de color por estado y modal con el detalle completo.
+
+### Administrador (rol ADMIN)
+- **Dashboard:** totales de categorías, productos, pedidos y productos disponibles; resumen de categorías activas, productos activos e inactivos y pedidos por estado.
+- **CRUD de categorías y productos:** alta y edición en un mismo modal, con validaciones (en productos: precio mayor a 0, stock mayor o igual a 0 y categoría obligatoria), y eliminación con confirmación.
+- **Gestión de pedidos:** todos los pedidos con el nombre del cliente, filtro por estado, detalle en modal y cambio de estado.
+
+## Costo de envío
+
+El envío es una constante fija definida en `src/utils/config.ts`:
+
+```ts
+export const ENVIO = 2000;
+```
+
+El total de cada pedido es `subtotal + ENVIO`. Los totales de `public/data/pedidos.json` ya lo incluyen.
+
+## Capa de acceso a datos
+
+Ninguna página hace `fetch()` directamente: todas usan las funciones de `src/utils/api.ts` (`getCategorias`, `getProductos`, `getUsuarios`, `getPedidos` y `getProductoPorId`).
+
+```ts
+// src/utils/config.ts
+export const BASE_URL = "/data";
+```
+
+Para que las **lecturas** vengan del backend alcanza con cambiar `BASE_URL` (por ejemplo, a `"/api"`) y los nombres de recurso del objeto `RUTAS` en `api.ts`, siempre que la API devuelva el mismo formato que los JSON.
+
+Las **escrituras** todavía no pasan por esta capa. Al conectar la API hay que agregar a `api.ts` las funciones correspondientes y usarlas en las páginas:
+
+| Operación | Hoy | Con la API |
+|---|---|---|
+| Login | Compara mail y contraseña en el navegador | `POST`, validado en el servidor |
+| Registro | Solo crea la sesión en `localStorage` | `POST` de usuario |
+| Checkout | Guarda el pedido en `localStorage` | `POST` de pedido |
+| Panel de administración | Cambios en memoria | `POST`, `PUT` y `DELETE` |
+
+## Datos en el navegador (`localStorage`)
+
+| Clave | Contenido |
+|---|---|
+| `usuarioSesion` | Usuario logueado, sin el password |
+| `carrito` | Ítems del carrito (producto y cantidad) |
+| `pedidos` | Pedidos generados en el checkout |
+
+## Estructura
 
 ```
+public/
+├── data/            # categorias.json, productos.json, usuarios.json, pedidos.json
+└── img/             # imágenes de productos y categorías
 src/
-├── pages/
-│   ├── auth/          → registro y login
-│   ├── admin/          → panel de administración
-│   └── client/
-│       ├── home/       → catálogo de productos (home.html, home.ts)
-│       └── cart/        → vista del carrito (cart.html, cart.ts)
-├── types/               → interfaces (IProduct, ICartItem, ICategoria, IUser)
-├── data/                → datos de productos y categorías (data.ts)
-└── utils/               → lógica de carrito y usuarios sobre localStorage
+├── main.ts          # guard de sesión y rol, logout y badge del carrito
+├── css/             # estilos globales, login y admin
+├── types/           # interfaces: categoria, producto, usuario, pedido, carrito
+├── utils/           # api (fetch), auth (sesión), cart, pedidos, config
+└── pages/
+    ├── auth/        # login, register
+    ├── store/       # home (catálogo), productDetail, cart
+    ├── client/      # orders (Mis Pedidos)
+    └── admin/       # adminHome, categories, products, orders
 ```
 
-## Notas
+## Limitaciones de esta iteración
 
-En esta instancia no se evalúa la protección de rutas ni la conexión con backend — el foco está en la lógica frontend y la interacción con el usuario (catálogo, búsqueda, filtros y carrito).
+Este proyecto tiene fines educativos y no implementa seguridad real:
+
+- Las contraseñas se comparan en texto plano contra el JSON y no hay tokens.
+- La validación de rol es solo del lado del cliente: `localStorage` puede modificarse.
+- Los usuarios registrados no se guardan en `usuarios.json`: después de cerrar sesión no pueden volver a ingresar.
+- Las operaciones del administrador (crear, editar y eliminar categorías y productos, y cambiar el estado de un pedido) se aplican en memoria y se pierden al recargar la página.
+- Los pedidos del checkout se guardan en `localStorage`; no se modifican los archivos JSON ni se descuenta stock.

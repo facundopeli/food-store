@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "nombre": "Admin",
+    "apellido": "Food Store",
+    "mail": "admin@foodstore.com",
+    "celular": "2215550001",
+    "password": "admin123",
+    "rol": "ADMIN"
+  },
+  {
+    "id": 2,
+    "nombre": "Lucía",
+    "apellido": "Gómez",
+    "mail": "cliente@foodstore.com",
+    "celular": "2215550002",
+    "password": "cliente123",
+    "rol": "USUARIO"
+  },
+  {
+    "id": 3,
+    "nombre": "Martín",
+    "apellido": "Pérez",
+    "mail": "martin@foodstore.com",
+    "celular": "2215550003",
+    "password": "martin123",
+    "rol": "USUARIO"
+  }
+]

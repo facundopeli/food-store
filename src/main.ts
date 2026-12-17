@@ -1,17 +1,30 @@
+import { obtenerSesion, cerrarSesion } from "./utils/auth";
+import { actualizarBadge } from "./utils/cart";
 const rutaActual = window.location.pathname;
 
-if (rutaActual.includes("auth")) {
-  // no hacemos nada, dejamos pasar
-} else {
-    const userData = localStorage.getItem("userData");
+const RUTA_LOGIN = "/src/pages/auth/login/login.html";
+const RUTA_TIENDA = "/src/pages/store/home/home.html";
 
-    if (!userData) {
-      window.location.href = "/src/pages/auth/login/login.html";
-    }else {
-      const usuario = JSON.parse(userData);
-
-      if (rutaActual.includes("admin") && usuario.rol !== "admin") {
-        window.location.href = "/src/pages/auth/login/login.html";
-      }
-    }
+function verificarSesion(): void {
+  if (rutaActual.includes("/auth/")) {
+    return;
+  }
+  const sesion = obtenerSesion();
+  if (sesion === null) {
+    window.location.href = RUTA_LOGIN;
+    return;
+  }
+  if (rutaActual.includes("/admin/") && sesion.rol !== "ADMIN") {
+    window.location.href = RUTA_TIENDA;
+    return;
+  }
 }
+verificarSesion();
+
+actualizarBadge();
+
+const btnLogout = document.getElementById("btn-logout");
+btnLogout?.addEventListener("click", () => {
+  cerrarSesion();
+  window.location.href = RUTA_LOGIN;
+});

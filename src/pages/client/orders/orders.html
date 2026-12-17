@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pedidos - Food Store</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Food Store</h1>
+        <nav>
+            <ul>
+                <li><a href="/src/pages/store/home/home.html">Inicio</a></li>
+                <li><a href="/src/pages/client/orders/orders.html">Mis pedidos</a></li>
+                <li><a href="/src/pages/store/cart/cart.html">Carrito <span id="cart-badge" class="cart-badge">0</span></a></li>
+                <li><button type="button" id="btn-logout" class="btn-link">Cerrar sesión</button></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="pedidos">
+        <h2>Mis pedidos</h2>
+        <p id="mensaje-exito" class="mensaje" hidden>¡Pedido confirmado con éxito!</p>
+        <section id="pedidos-vacio" class="estado-vacio" hidden>
+            <p>Todavía no hiciste ningún pedido.</p>
+            <a href="../../store/home/home.html" class="btn-primario">Ir a la tienda</a>
+        </section>
+        <section id="contenedor-pedidos" class="lista-pedidos"></section>
+    </main>
+
+    <dialog id="modal-pedido" class="modal">
+        <div id="modal-pedido-contenido"></div>
+        <div class="modal-acciones">
+            <button type="button" id="btn-cerrar-modal" class="btn-secundario">Cerrar</button>
+        </div>
+    </dialog>
+    <footer>
+        <p>&copy; 2026 Food Store</p>
+        <p>Contacto: <a href="mailto:info@foodstore.com">info@foodstore.com</a></p>
+        <p>Tel: +54 11 5555-5555</p>
+        <p>Dirección: Avenida San Juan 321</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="./orders.ts"></script>
+</body>
+</html>

@@ -1,18 +1,24 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
+const pagina = (ruta: string) => resolve(__dirname, `src/pages/${ruta}`);
+
 export default defineConfig({
     build: {
         rollupOptions: {
             input: {
-                index:        resolve(__dirname, 'index.html'),
-                authRegistro: resolve(__dirname, 'src/pages/auth/registro/registro.html'),
-                authLogin:    resolve(__dirname, 'src/pages/auth/login/login.html'),
-                clientHome:   resolve(__dirname, 'src/pages/client/home/home.html'),
-                clientCart:   resolve(__dirname, 'src/pages/client/cart/cart.html'),
-                admin:        resolve(__dirname, 'src/pages/admin/admin.html'),
+                index:           resolve(__dirname, 'index.html'),
+                login:           pagina('auth/login/login.html'),
+                register:        pagina('auth/register/register.html'),
+                storeHome:       pagina('store/home/home.html'),
+                productDetail:   pagina('store/productDetail/productDetail.html'),
+                cart:            pagina('store/cart/cart.html'),
+                clientOrders:    pagina('client/orders/orders.html'),
+                adminHome:       pagina('admin/adminHome/adminHome.html'),
+                adminCategories: pagina('admin/categories/categories.html'),
+                adminProducts:   pagina('admin/products/products.html'),
+                adminOrders:     pagina('admin/orders/orders.html'),
             },
         },
     },
-    base: './',
 });

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Food Store</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Food Store</h1>
+        <nav>
+            <ul>
+                <li><a href="/src/pages/store/home/home.html">Inicio</a></li>
+                <li><a href="/src/pages/client/orders/orders.html">Mis pedidos</a></li>
+                <li><a href="/src/pages/store/cart/cart.html">Carrito <span id="cart-badge" class="cart-badge">0</span></a></li>
+                <li><button type="button" id="btn-logout" class="btn-link">Cerrar sesión</button></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="store-layout">
+        <aside>
+            <h2>Categorías</h2>
+            <ul id="lista-categorias"></ul>
+        </aside>
+        <main>
+            <div class="barra-catalogo">
+                <input id="buscador" type="search" placeholder="Buscar productos...">
+                <select id="orden">
+                    <option value="">Ordenar por...</option>
+                    <option value="nombre-asc">Nombre A-Z</option>
+                    <option value="nombre-desc">Nombre Z-A</option>
+                    <option value="precio-asc">Precio menor a mayor</option>
+                    <option value="precio-desc">Precio mayor a menor</option>
+                </select>
+            </div>
+            <h2 id="titulo-catalogo">Todos los productos</h2>
+            <section id="contenedor-productos"></section>
+        </main>
+    </div>
+    <footer>
+        <p>&copy; 2026 Food Store</p>
+        <p>Contacto: <a href="mailto:info@foodstore.com">info@foodstore.com</a></p>
+        <p>Tel: +54 11 5555-5555</p>
+        <p>Dirección: Avenida San Juan 321</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="./home.ts"></script>
+</body>
+</html>

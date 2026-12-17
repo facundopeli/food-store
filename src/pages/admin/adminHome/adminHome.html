@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin Food Store</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <link rel="stylesheet" href="/src/css/admin.css">
+</head>
+<body class="admin-layout">
+    <aside class="admin-sidebar">
+        <h2>Food Store</h2>
+        <p class="admin-sub">Panel de administración</p>
+        <nav>
+            <ul>
+                <li><a href="/src/pages/admin/adminHome/adminHome.html" class="activo">Dashboard</a></li>
+                <li><a href="/src/pages/admin/categories/categories.html">Categorías</a></li>
+                <li><a href="/src/pages/admin/products/products.html">Productos</a></li>
+                <li><a href="/src/pages/admin/orders/orders.html">Pedidos</a></li>
+                <li><a href="/src/pages/store/home/home.html">Ver tienda</a></li>
+                <li><button type="button" id="btn-logout" class="btn-link">Cerrar sesión</button></li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="admin-main">
+        <h1>Dashboard</h1>
+        <section class="stats">
+            <article class="stat-card"><p>Categorías</p><strong id="stat-categorias">0</strong></article>
+            <article class="stat-card"><p>Productos</p><strong id="stat-productos">0</strong></article>
+            <article class="stat-card"><p>Pedidos</p><strong id="stat-pedidos">0</strong></article>
+            <article class="stat-card"><p>Productos disponibles</p><strong id="stat-disponibles">0</strong></article>
+        </section>
+        <section class="resumen-admin">
+            <article>
+                <h3>Categorías</h3>
+                <p>Activas: <span id="res-cat-activas">0</span></p>
+            </article>
+            <article>
+                <h3>Productos</h3>
+                <p>Activos: <span id="res-prod-activos">0</span></p>
+                <p>Inactivos: <span id="res-prod-inactivos">0</span></p>
+            </article>
+            <article>
+                <h3>Pedidos por estado</h3>
+                <ul id="res-pedidos-estado"></ul>
+            </article>
+        </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="./adminHome.ts"></script>
+</body>
+</html>

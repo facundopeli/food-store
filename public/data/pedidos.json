@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "fecha": "2026-11-02",
+    "estado": "TERMINADO",
+    "total": 42000,
+    "formaPago": "TARJETA",
+    "idUsuario": 2,
+    "detalles": [
+      {
+        "idProducto": 1,
+        "cantidad": 2,
+        "subtotal": 30000
+      },
+      {
+        "idProducto": 5,
+        "cantidad": 2,
+        "subtotal": 10000
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "fecha": "2026-11-15",
+    "estado": "CONFIRMADO",
+    "total": 30000,
+    "formaPago": "EFECTIVO",
+    "idUsuario": 2,
+    "detalles": [
+      {
+        "idProducto": 3,
+        "cantidad": 1,
+        "subtotal": 15000
+      },
+      {
+        "idProducto": 7,
+        "cantidad": 2,
+        "subtotal": 8000
+      },
+      {
+        "idProducto": 5,
+        "cantidad": 1,
+        "subtotal": 5000
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "fecha": "2026-11-20",
+    "estado": "PENDIENTE",
+    "total": 17000,
+    "formaPago": "TRANSFERENCIA",
+    "idUsuario": 3,
+    "detalles": [
+      {
+        "idProducto": 2,
+        "cantidad": 1,
+        "subtotal": 11000
+      },
+      {
+        "idProducto": 7,
+        "cantidad": 1,
+        "subtotal": 4000
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "fecha": "2026-11-10",
+    "estado": "CANCELADO",
+    "total": 32000,
+    "formaPago": "EFECTIVO",
+    "idUsuario": 3,
+    "detalles": [
+      {
+        "idProducto": 3,
+        "cantidad": 2,
+        "subtotal": 30000
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "fecha": "2026-11-24",
+    "estado": "PENDIENTE",
+    "total": 46000,
+    "formaPago": "TARJETA",
+    "idUsuario": 2,
+    "detalles": [
+      {
+        "idProducto": 1,
+        "cantidad": 1,
+        "subtotal": 15000
+      },
+      {
+        "idProducto": 2,
+        "cantidad": 1,
+        "subtotal": 11000
+      },
+      {
+        "idProducto": 7,
+        "cantidad": 2,
+        "subtotal": 8000
+      },
+      {
+        "idProducto": 5,
+        "cantidad": 2,
+        "subtotal": 10000
+      }
+    ]
+  }
+]

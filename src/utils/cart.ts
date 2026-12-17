@@ -1,50 +1,70 @@
-import type { IProduct, ICartItem } from "../types/product";
+import type { ICartItem } from "../types/carrito";
+import type { IProducto } from "../types/producto";
 
-export function guardarCartItems(cartItems: ICartItem[]): void {
-    localStorage.setItem("cart", JSON.stringify(cartItems));
+const CLAVE_CARRITO = "carrito";
+
+export function obtenerCarrito(): ICartItem[]{
+    const datos = localStorage.getItem(CLAVE_CARRITO);
+    return datos ? JSON.parse(datos) : [];
 }
 
-export function obtenerCartItems(): ICartItem[] {
-    const datos = localStorage.getItem("cart");
-    if (datos) {
-        return JSON.parse(datos);
-    } else {
-        return [];
+export function guardarCarrito(items: ICartItem[]): void{
+    localStorage.setItem(CLAVE_CARRITO, JSON.stringify(items));
+}
+
+export function agregarAlCarrito(producto: IProducto, cantidad: number): boolean{
+    const carrito = obtenerCarrito();
+    const itemExistente = carrito.find((item) => item.producto.id === producto.id);
+
+    const cantidadCarrito = itemExistente?.cantidad ?? 0;
+
+    if (cantidadCarrito + cantidad > producto.stock) {
+        return false;
     }
-}
-
-export function agregarAlCarrito(producto: IProduct): void {
-    const cartItems = obtenerCartItems();
-
-    const itemExistente = cartItems.find((item) => item.product.id === producto.id);
 
     if (itemExistente) {
-        itemExistente.amount++;
+        itemExistente.cantidad += cantidad;
     } else {
-        cartItems.push({ product: producto, amount: 1 });
+        carrito.push({ producto, cantidad });
     }
-    guardarCartItems(cartItems);
+
+    guardarCarrito(carrito);
+    return true;
 }
 
-export function actualizarCantidad(productId: number, nuevaCantidad: number): void {
-    const cartItems = obtenerCartItems();
+export function calcularSubtotal(items: ICartItem[]): number{
+    return items.reduce((total, item) => total + (item.producto.precio * item.cantidad), 0);
+}
 
-    const itemExistente = cartItems.find((item) => item.product.id === productId);
+export function actualizarCantidad(idProducto: number, nuevaCantidad: number): void {
+    const carrito = obtenerCarrito();
+
+    const itemExistente = carrito.find((item) => item.producto.id === idProducto);
 
     if (itemExistente) {
-        itemExistente.amount = nuevaCantidad;
+        itemExistente.cantidad = nuevaCantidad;
     }
-    guardarCartItems(cartItems);
+    guardarCarrito(carrito);
 }
 
-export function calcularTotal(): number {
-    const cartItems = obtenerCartItems();
+export function eliminarDelCarrito(idProducto: number): void {
+    const carrito = obtenerCarrito();
+    const nuevoCarrito = carrito.filter((item) => item.producto.id !== idProducto);
+    guardarCarrito(nuevoCarrito);
+}
 
-    let total = 0;
+export function vaciarCarrito(): void {
+    localStorage.removeItem(CLAVE_CARRITO);
+}
 
-    cartItems.forEach((item) => {
-        total += item.product.price * item.amount;
-    });
+export function contarItems(): number{
+    return obtenerCarrito().reduce((total, item) => total + item.cantidad, 0);
+}
 
-    return total;
+export function actualizarBadge(): void {
+    const badge = document.getElementById("cart-badge");
+    if (!badge){
+        return;
+    }
+    badge.textContent = contarItems().toString();
 }

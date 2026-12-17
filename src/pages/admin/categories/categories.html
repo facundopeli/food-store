@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías - Admin Food Store</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <link rel="stylesheet" href="/src/css/admin.css">
+</head>
+<body class="admin-layout">
+    <aside class="admin-sidebar">
+        <h2>Food Store</h2>
+        <p class="admin-sub">Panel de administración</p>
+        <nav>
+            <ul>
+                <li><a href="/src/pages/admin/adminHome/adminHome.html">Dashboard</a></li>
+                <li><a href="/src/pages/admin/categories/categories.html" class="activo">Categorías</a></li>
+                <li><a href="/src/pages/admin/products/products.html">Productos</a></li>
+                <li><a href="/src/pages/admin/orders/orders.html">Pedidos</a></li>
+                <li><a href="/src/pages/store/home/home.html">Ver tienda</a></li>
+                <li><button type="button" id="btn-logout" class="btn-link">Cerrar sesión</button></li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="admin-main">
+        <h1>Categorías</h1>
+        <button type="button" id="btn-nueva" class="btn-primario">+ Nueva categoría</button>
+        <table class="tabla-admin">
+            <thead>
+                <tr><th>ID</th><th>Imagen</th><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla-categorias"></tbody>
+        </table>
+
+        <dialog id="modal-categoria" class="modal">
+            <form id="form-categoria" method="dialog" novalidate>
+                <h3 id="modal-titulo">Nueva categoría</h3>
+                <input type="hidden" id="cat-id">
+                <label for="cat-nombre">Nombre</label>
+                <input type="text" id="cat-nombre" required>
+                <label for="cat-descripcion">Descripción</label>
+                <textarea id="cat-descripcion" rows="3" required></textarea>
+                <label for="cat-imagen">Imagen (URL)</label>
+                <input type="text" id="cat-imagen" placeholder="/img/burga.jpg" required>
+                <p id="mensaje-categoria" class="mensaje-error" hidden></p>
+                <div class="modal-acciones">
+                    <button type="button" id="btn-cancelar" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-primario">Guardar</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="./categories.ts"></script>
+</body>
+</html>

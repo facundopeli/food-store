@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="container">
-        <form id="form-login">
+        <form id="form-login" class="login-form" novalidate>
             <h1>Food Store</h1>
             <h2>Iniciar Sesion</h2>
 
@@ -26,12 +26,13 @@
                 type="password"
                 id="password"
                 name="password"
-                placeholder="Mínimo 8 caracteres"
+                placeholder="Tu contraseña"
                 required>
+            <p id="mensaje-error" class="mensaje-error" hidden></p>
             <button type="submit">Ingresar</button>
 
             <p class="registro">
-                ¿No tenés cuenta? <a href="../registro/registro.html">Registrate acá</a>
+                ¿No tenés cuenta? <a href="../register/register.html">Registrate acá</a>
             </p>
         </form>
     </div>
